@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Metas e Vendas · Promotores</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1428a0">
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--tx:#14181f;--mut:#667085;--pri:#1428a0;--ok:#12a150;--bad:#d92d20;--bd:#e4e7ec;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b22;--tx:#eef0f4;--mut:#98a2b3;--pri:#8aa0ff;--bd:#2a2f3a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:980px;margin:0 auto;padding:12px 12px 24px}h1{font-size:18px;margin:0}h2{font-size:15px;margin:16px 0 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.hero{background:linear-gradient(135deg,#1428a0,#4f46e5 60%,#7c3aed);color:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(20,40,160,.25)}.hero small{opacity:.85}.big{font-size:38px;font-weight:800;line-height:1.1}.big span{font-size:16px;opacity:.7;font-weight:500}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{background:rgba(255,255,255,.18);border-radius:20px;padding:3px 10px;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.k{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}.k small{color:var(--mut)}.k b{display:block;font-size:24px}
+.bar{position:relative;height:10px;background:var(--bd);border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%}.bar i.ok{background:var(--ok)}.bar i.am{background:#f59e0b}.bar i.rd{background:var(--bad)}.mk{position:absolute;top:0;bottom:0;width:2px;background:var(--tx);opacity:.55}
+.sc{border-left:4px solid var(--ok)}.sc.am{border-left-color:#f59e0b}.sc.rd{border-left-color:var(--bad)}.tag{font-size:12px;border-radius:20px;padding:2px 9px;background:var(--bd)}.tag.ok{color:var(--ok)}.tag.am{color:#d97706}.tag.rd{color:var(--bad)}
+.cols{display:grid;gap:10px}@media(min-width:800px){.cols{grid-template-columns:1fr 1fr}}
+.ch{display:flex;gap:10px;margin-top:12px}.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}.col .v{font-weight:700}.tr{width:100%;height:130px;display:flex;align-items:flex-end;border-bottom:2px solid var(--bd);background:repeating-linear-gradient(to top,var(--bd) 0,var(--bd) 1px,transparent 1px,transparent 25%)}.tr i{display:block;width:100%;background:linear-gradient(180deg,#7c3aed,var(--pri));border-radius:8px 8px 0 0}.col.now .tr i{background:linear-gradient(180deg,#fbbf24,#f59e0b)}.col small{color:var(--mut);text-align:center;line-height:1.2;font-size:11px}
+.split{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:8px 0}.split i{display:block}.rk{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd)}.rk:last-child{border:0}
+nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px}button,input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px}
+button{cursor:pointer}button.p{background:var(--pri);color:#fff;border-color:var(--pri)}nav button.on{background:var(--pri);color:#fff}button.x{color:var(--bad)}input,select{width:100%}textarea{width:100%;min-height:160px}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-bottom:6px}.g{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.s{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mut{color:var(--mut);font-size:13px}.ok{color:var(--ok)}.bad{color:var(--bad)}footer{text-align:center;color:var(--mut);font-size:13px;padding:16px 0}footer a{color:var(--pri)}.login{max-width:360px;margin:40px auto}.login input{margin-bottom:8px}
+.st{display:flex;gap:4px;align-items:center}.st input{width:58px;text-align:center;padding:8px 4px}.st button{width:38px;height:38px;padding:0;font-size:20px;line-height:1}
+.warn{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:12px;padding:10px 12px;margin-bottom:10px}.up{color:var(--ok)}.dn{color:var(--bad)}
+@media print{nav,button,footer,select,input[type=month],input[type=search],details{display:none!important}body{background:#fff}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script></head><body><main id="app"></main>
+<footer>Desenvolvido por <a href="https://github.com/brayanbalbino" target="_blank" rel="noopener"><b>Brayan Balbino</b></a></footer>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,setDoc,getDoc,deleteDoc,collection,onSnapshot,query,where,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+/* ===== COLE AQUI A CONFIG DO SEU PROJETO FIREBASE (Configurações do projeto > Seus apps > Web) ===== */
+const firebaseConfig={apiKey:"COLE_AQUI",authDomain:"SEU-PROJETO.firebaseapp.com",projectId:"SEU-PROJETO",appId:"COLE_AQUI"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),DOM='@promotores.app';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const sun=d=>{const x=new Date(d);x.setHours(12);x.setDate(x.getDate()-x.getDay());return x};
+const fmt=s=>{const a=new Date(s+'T12:00:00'),b=new Date(a);b.setDate(b.getDate()+6);return `Dom ${pad(a.getDate())}/${pad(a.getMonth()+1)} – Sáb ${pad(b.getDate())}/${pad(b.getMonth()+1)}`};
+const tot=o=>Object.values(o||{}).reduce((a,b)=>a+(+b||0),0),RIV=['Motorola','OPPO','JOVI','APPLE'];
+const wm=w=>{const d=new Date((w||'1970-01-01')+'T12:00:00');d.setDate(d.getDate()+6);return ym(d)};
+const sid=s=>s.replace(/[^\w-]/g,'_'),pct=(a,b)=>b?Math.round(a/b*100):0;
+const SEED_M=["A06 (128GB)","A06 5G (128GB)","A07 (128GB)","A07 (256GB)","A07 5G (128GB)","A08 LTE (128GB)","A08 LTE (256GB)","A16 (128GB)","A16 (256GB)","A16 5G (128GB)","A16 5G (256GB)","A17 (128GB)","A17 (256GB)","A17 5G (128GB)","A17 5G (256GB)","A26 5G (256GB)","A27 5G (128GB)","A27 5G (256GB)","A36 5G (128GB)","A36 5G (256GB)","A37 5G (128GB)","A37 5G (256GB)","A56 5G (128GB)","A56 5G (256GB)","A57 5G (128GB)","A57 5G (256GB)","S24 FE","S25","S25 Edge","S25 FE 5G (128GB)","S25 FE 5G (256GB)","S25 FE 5G (512GB)","S25 Ultra","S25+","S26 5G (256GB)","S26 5G (512GB)","S26 FE 5G (128GB)","S26 FE 5G (256GB)","S26 FE 5G (512GB)","S26 Ultra 5G (1TB)","S26 Ultra 5G (256GB)","S26 Ultra 5G (512GB)","S26+ 5G (256GB)","S26+ 5G (512GB)","Z Flip7","Z Flip7 FE","Z Flip8 (256GB)","Z Flip8 (512GB)","Z Fold7","Z Fold8 (256GB)","Z Fold8 (512GB)","Z Fold8 Ultra (1TB)","Z Fold8 Ultra (256GB)","Z Fold8 Ultra (512GB)"];
+const SEED_S=[["84040","MAGAZINE",381],["02072","LASA",234],["22116","CLARO",160],["29101","TIM FLEX",139],["26633","VIVO",143]];
+let me=null,S={stores:[],users:[],sales:[],config:[]},unsubs=[],tab='dash',month=ym(new Date()),week=iso(sun(new Date())),err='',setting=false,booted=false;
+let ed={login:'',week:iso(sun(new Date()))};
+const em=(l,v)=>v?`${l}.v${v}${DOM}`:`${l}${DOM}`;
+const wks=n=>[...Array(n).keys()].map(i=>{const d=sun(new Date());d.setDate(d.getDate()-7*i);return iso(d)});
+const saleOf=(l,w)=>S.sales.find(v=>v.id===l+'_'+w);
+const rl=(l,m)=>S.sales.filter(x=>x.login===l&&wm(x.week)===m).reduce((a,x)=>a+tot(x.models),0);
+const prev=m=>{const [y,mo]=m.split('-').map(Number);return ym(new Date(y,mo-2,1))};
+const dlt=(r,a)=>a?`<span class="${r>=a?'up':'dn'}">${r>=a?'▲':'▼'} ${Math.abs(pct(r-a,a))}%</span>`:'<span class="mut">—</span>';
+const stepper=(m,r,v)=>`<div class="st"><button type="button" onclick="stp(this,-1)">−</button><input type="number" min="0" inputmode="numeric" ${m?`data-m="${esc(m)}"`:`data-r="${r}"`} value="${v||''}"><button type="button" onclick="stp(this,1)">+</button></div>`;
+const models=()=>(S.config.find(c=>c.id==='models')||{}).items||[];
+const meta=(s,m)=>+((s.metas||{})[m])||0;
+const real=(id,m)=>S.sales.filter(x=>x.sid===id&&wm(x.week)===m).reduce((a,x)=>a+tot(x.models),0);
+const rivals=m=>S.sales.filter(x=>wm(x.week)===m).reduce((a,x)=>a+tot(x.rivals),0);
+function stats(id,m){const s=S.stores.find(x=>x.id===id)||{},mt=meta(s,m),r=real(id,m);return{mt,r,f:Math.max(mt-r,0),t:pct(r,mt)}}
+function pace(m){const n=new Date(),[y,mo]=m.split('-').map(Number);if(ym(n)!==m)return m<ym(n)?100:0;return Math.round(n.getDate()/new Date(y,mo,0).getDate()*100)}
+const stt=(t,p)=>t>=p?['ok','No ritmo']:t>=p-15?['am','Atenção']:['rd','Atrasada'];
+function ring(p){const r=44,c=2*Math.PI*r;return `<svg viewBox="0 0 110 110" width="104" height="104"><circle cx="55" cy="55" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="10"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(p,100)/100)}" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">${p}%</text></svg>`}
+const adm=()=>me&&me.role==='admin';
+function hero(x,t){return `<div class="hero"><div class="s"><div><small>${esc(t)}</small><div class="big">${x.r}<span> / ${x.mt}</span></div><div class="chips"><span class="chip">Falta ${x.f}</span>${adm()?`<span class="chip">Ritmo esperado ${pace(month)}%</span>`:''}</div></div>${ring(x.t)}</div></div>`}
+function wchart(wk){const [y,mo]=month.split('-').map(Number);let d=new Date(y,mo-1,1,12);while(d.getDay()!==6)d.setDate(d.getDate()+1);const L=[];while(d.getMonth()===mo-1){const s=new Date(d);s.setDate(s.getDate()-6);L.push({k:iso(s),s,e:new Date(d)});d.setDate(d.getDate()+7)}
+ const mx=Math.max(1,...L.map(x=>wk[x.k]||0)),cur=iso(sun(new Date())),f=x=>pad(x.getDate())+'/'+pad(x.getMonth()+1);
+ return `<div class="ch">${L.map(x=>{const v=wk[x.k]||0,hh=v?Math.max(Math.round(v/mx*100),6):0;return `<div class="col ${x.k===cur?'now':''}"><span class="v">${v||'–'}</span><div class="tr"><i style="height:${hh}%"></i></div><small>${f(x.s)}<br>${f(x.e)}</small></div>`}).join('')}</div><p class="mut" style="margin:8px 0 0;font-size:12px">Semanas de domingo a sábado · laranja = semana atual</p>`}
+function vDash(){const h=vDash0(),i=h.indexOf('<h2>Lojas</h2>');return h.slice(0,i)+pend()+rank()+h.slice(i)}
+function pend(){const ps=S.users.filter(u=>u.role!=='admin');if(!ps.length)return'';const [cw,pw]=wks(2);
+ const row=(w,t)=>{const no=ps.filter(p=>!saleOf(p.login,w));return `<div style="margin-top:8px"><div class="s"><b>${t}</b><span class="mut">${ps.length-no.length}/${ps.length} lançaram</span></div><div class="mut">${no.length?'Faltam: '+no.map(p=>esc(p.name)).join(', '):'Todos lançaram ✔'}</div></div>`};
+ return `<div class="card"><b>Lançamentos</b>${row(cw,'Semana atual · '+fmt(cw))}${row(pw,'Semana anterior · '+fmt(pw))}</div>`}
+function rank(){const ps=S.users.filter(u=>u.role!=='admin');if(!ps.length)return'';const pm=prev(month);let T=0,TA=0;
+ const L=ps.map(p=>{const r=rl(p.login,month),a=rl(p.login,pm),s=S.stores.find(x=>x.id===p.sid)||{};T+=r;TA+=a;return{p,s,r,a,t:pct(r,meta(s,month))}}).sort((a,b)=>b.r-a.r);
+ return `<div class="card"><div class="s"><b>Ranking de promotores</b><span class="mut">vs mês anterior ${dlt(T,TA)}</span></div>${L.map((x,i)=>`<div class="rk"><span>${i+1}. ${esc(x.p.name)} <span class="mut">${esc(x.s.channel||'')}</span></span><span><b>${x.r}</b> · ${x.t}% · ${dlt(x.r,x.a)}</span></div>`).join('')}</div>`}
+function vDash0(){let M=0,R=0;S.stores.forEach(s=>{M+=meta(s,month);R+=real(s.id,month)});const pc=pace(month),ms=S.sales.filter(x=>wm(x.week)===month),wk={},mo={};
+ ms.forEach(x=>{wk[x.week]=(wk[x.week]||0)+tot(x.models);Object.entries(x.models||{}).forEach(([k,v])=>mo[k]=(mo[k]||0)+(+v||0))});
+ const top=Object.entries(mo).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5),rv=rivals(month),sh=pct(R,R+rv);
+ let h=hero({r:R,mt:M,f:Math.max(M-R,0),t:pct(R,M)},'Total do shopping · Samsung');
+ h+=`<div class="cols"><div class="card"><b>Vendas por semana</b>${wchart(wk)}</div><div class="card"><b>Samsung x concorrência</b><div class="split"><i style="width:${sh}%;background:var(--pri)"></i><i style="flex:1;background:#f59e0b"></i></div><div class="s mut"><span>Samsung ${R} (${sh}%)</span><span>Outras ${rv}</span></div><b style="display:block;margin-top:10px">Top modelos</b>${top.map(([k,v],i)=>`<div class="rk"><span>${i+1}. ${esc(k)}</span><b>${v}</b></div>`).join('')||'<p class="mut">Sem vendas ainda.</p>'}</div></div><h2>Lojas</h2>`;
+ S.stores.map(s=>({s,x:stats(s.id,month)})).sort((a,b)=>b.x.t-a.x.t).forEach(({s,x})=>{const [c,l]=stt(x.t,pc);h+=`<div class="card sc ${c}"><div class="s"><b>${esc(s.channel)} <span class="mut">${esc(s.sid)}</span></b><span class="tag ${c}">${l}</span></div><div class="s" style="margin-top:6px"><span class="big" style="font-size:26px">${x.t}%</span><span class="mut" style="text-align:right">${x.r} de ${x.mt}<br>faltam ${x.f}</span></div><div class="bar"><i class="${c}" style="width:${Math.min(x.t,100)}%"></i><span class="mk" style="left:${pc}%"></span></div></div>`});
+ return h+'<p class="mut">A linha escura marca o ritmo esperado para o dia do mês.</p>'}
+function vLojas(){let h='<h2>Metas do mês</h2>';if(!S.stores.length)h+='<div class="card"><p class="mut">Nenhuma loja ainda.</p><button class="p" onclick="seed()">Carregar lojas e modelos iniciais</button></div>';
+ S.stores.forEach(s=>{h+=`<div class="card"><div class="s"><span><b>${esc(s.channel)}</b> <span class="mut">${esc(s.sid)}</span></span><button class="x" onclick="delStore('${esc(s.id)}')">Remover</button></div><div class="row"><span class="mut">Meta ${month}</span><input type="number" min="0" value="${meta(s,month)}" onchange="setMeta('${esc(s.id)}',this.value)"></div></div>`});
+ return h+`<div class="card"><b>Adicionar loja</b><div class="g" style="margin:8px 0"><input id="ns" placeholder="STORE ID"><input id="nc" placeholder="CHANNEL"></div><button class="p" onclick="addStore()">Adicionar</button></div>`}
+function vProm(){let h='<h2>Promotores</h2>';S.users.filter(u=>u.role!=='admin').forEach(u=>{const s=S.stores.find(x=>x.id===u.sid);h+=`<div class="card s"><span><b>${esc(u.name)}</b> <span class="mut">@${esc(u.login)} · ${esc(s?s.channel:'sem loja')}</span></span><span><button onclick="resetPass('${esc(u.id)}')">Senha</button> <button class="x" onclick="delUser('${esc(u.id)}')">Remover</button></span></div>`});
+ return h+`<div class="card"><b>Novo promotor</b><div class="g" style="margin:8px 0"><input id="un" placeholder="Nome"><input id="ul" placeholder="Usuário" autocapitalize="none"><input id="up" placeholder="Senha (mín. 6)"><select id="us">${S.stores.map(s=>`<option value="${esc(s.id)}">${esc(s.channel)}</option>`).join('')}</select></div><button class="p" onclick="addUser()">Salvar promotor</button><p class="bad" id="pe"></p></div>`}
+function vMod(){return `<div class="card"><b>Modelos Samsung</b><p class="mut">Um modelo por linha. Os promotores veem esta lista.</p><textarea id="ml">${esc(models().join('\n'))}</textarea><br><button class="p" style="margin-top:8px" onclick="saveModels()">Salvar lista</button></div>`}
+function form(cur){let h=`<h2>Samsung</h2><input id="q" type="search" placeholder="Pesquisar modelo (ex: A17, S26, Flip)" oninput="fq()" style="margin-bottom:8px"><p class="mut" id="qh">Digite para buscar o modelo vendido.</p>`;
+ models().forEach(m=>h+=`<div class="row mr" ${(cur.models||{})[m]?'':'style="display:none"'}><span>${esc(m)}</span>${stepper(m,0,(cur.models||{})[m])}</div>`);
+ return h+`<h2>Concorrência</h2>`+RIV.map(r=>`<div class="row"><span>${r}</span>${stepper(0,r,(cur.rivals||{})[r])}</div>`).join('')+`<button class="p" style="width:100%;margin-top:8px" onclick="saveSale()">Salvar semana</button>${adm()?`<button class="x" style="width:100%;margin-top:6px" onclick="delSale()">Apagar esta semana</button>`:''}<p class="mut" id="msg"></p>`}
+function vPromotor(){const x=stats(me.sid,month),st=S.stores.find(s=>s.id===me.sid)||{},[cw,pw]=wks(2),mis=[];
+ if(!saleOf(me.login,pw))mis.push('da semana anterior ('+fmt(pw)+')');if(!saleOf(me.login,cw)&&new Date().getDay()>=5)mis.push('desta semana');
+ return hero(x,st.channel||'Minha meta')+(mis.length?`<div class="warn">⏰ Lembrete: você ainda não lançou as vendas ${mis.join(' e ')}.</div>`:'')+`<div class="card"><b>Lançar vendas da semana</b><select style="margin:8px 0" onchange="setWeek(this.value)">${wks(5).map(w=>`<option value="${w}" ${w===week?'selected':''}>${fmt(w)}</option>`).join('')}</select>`+form(saleOf(me.login,week)||{models:{},rivals:{}})+`</div>`}
+function vLanc(){const ps=S.users.filter(u=>u.role!=='admin');if(!ed.login&&ps[0])ed.login=ps[0].login;if(!ps.find(x=>x.login===ed.login))return '<p class="mut">Cadastre promotores primeiro.</p>';
+ return `<div class="card"><b>Corrigir lançamentos</b><div class="g" style="margin:8px 0"><select onchange="setEd('login',this.value)">${ps.map(p=>`<option value="${esc(p.login)}" ${p.login===ed.login?'selected':''}>${esc(p.name)}</option>`).join('')}</select><select onchange="setEd('week',this.value)">${wks(10).map(w=>`<option value="${w}" ${w===ed.week?'selected':''}>${fmt(w)}</option>`).join('')}</select></div>`+form(saleOf(ed.login,ed.week)||{models:{},rivals:{}})+`</div>`}
+function render(){const el=document.getElementById('app');
+ if(!booted){el.innerHTML='<p class="mut" style="text-align:center;margin-top:40px">Carregando…</p>';return}
+ if(!me){el.innerHTML=`<div class="card login"><h1>Metas e Vendas</h1><p class="mut">Entre com seu usuário e senha.</p><input id="lu" placeholder="Usuário" autocapitalize="none"><input id="lp" type="password" placeholder="Senha" onkeydown="if(event.key==='Enter')login()"><button class="p" style="width:100%" onclick="login()">Entrar</button><p class="bad">${esc(err)}</p><details><summary class="mut">Primeiro acesso do líder</summary><p class="mut">Só funciona uma vez, enquanto não existe administrador.</p><button style="width:100%" onclick="setupAdmin()">Criar administrador com o usuário e a senha acima (mín. 6)</button></details></div>`;return}
+ let h=`<div class="top"><h1>${adm()?'Painel do líder':'Olá, '+esc(me.name)}</h1><button onclick="logout()">Sair</button></div>`;
+ if(adm()){h+='<nav>'+[['dash','Dashboard'],['lojas','Lojas e metas'],['prom','Promotores'],['lanc','Lançamentos'],['mod','Modelos']].map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')">${l}</button>`).join('')+`</nav><div class="card s"><span>Mês</span><input type="month" value="${month}" onchange="setMonth(this.value)" style="width:auto"><span><button onclick="exportXlsx()">Excel</button> <button onclick="window.print()">PDF</button></span></div>`+{dash:vDash,lojas:vLojas,prom:vProm,lanc:vLanc,mod:vMod}[tab]()}
+ else h+=vPromotor();el.innerHTML=h}
+const safe=()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&me)return;render()};
+function listen(){unsubs.forEach(u=>u());unsubs=[];S={stores:[],users:[],sales:[],config:[]};
+ const on=(n,q)=>unsubs.push(onSnapshot(q,sn=>{S[n]=sn.docs.map(d=>({id:d.id,...d.data()}));safe()},e=>console.error(n,e)));
+ on('stores',collection(db,'stores'));on('config',collection(db,'config'));
+ if(adm()){on('users',collection(db,'users'));on('sales',collection(db,'sales'))}else on('sales',query(collection(db,'sales'),where('sid','==',me.sid)))}
+async function loadMe(u){const s=await getDoc(doc(db,'users',u.uid));if(!s.exists()){me=null;err='Acesso não autorizado.';await signOut(auth);return}
+ me={uid:u.uid,...s.data()};err='';tab='dash';listen();booted=true;render()}
+onAuthStateChanged(auth,async u=>{if(setting)return;if(!u){me=null;unsubs.forEach(x=>x());unsubs=[];booted=true;render();return}try{await loadMe(u)}catch(e){err='Erro ao carregar.';render()}});
+const W={
+setTab:k=>{tab=k;render()},setMonth:v=>{month=v;render()},setWeek:v=>{week=v;render()},
+async login(){const u=sid(document.getElementById('lu').value.trim().toLowerCase()),p=document.getElementById('lp').value;try{let v=0;try{const g=await getDoc(doc(db,'logins',u));if(g.exists())v=g.data().v||0}catch(_){}await signInWithEmailAndPassword(auth,em(u,v),p)}catch(e){err='Usuário ou senha inválidos.';render()}},
+async setupAdmin(){const u=document.getElementById('lu').value.trim().toLowerCase(),p=document.getElementById('lp').value;if(!u||p.length<6){err='Informe usuário e senha (mín. 6).';return render()}
+ setting=true;try{const c=await createUserWithEmailAndPassword(auth,sid(u)+DOM,p),b=writeBatch(db);b.set(doc(db,'users',c.user.uid),{login:sid(u),name:'Administrador',role:'admin'});b.set(doc(db,'config','admin'),{uid:c.user.uid});await b.commit();setting=false;await loadMe(c.user)}
+ catch(e){setting=false;err='Não foi possível criar (já existe administrador ou o usuário já está em uso).';try{await signOut(auth)}catch(_){}render()}},
+logout:()=>signOut(auth),
+async seed(){const b=writeBatch(db);SEED_S.forEach(([a,c,m])=>b.set(doc(db,'stores',sid(a)),{sid:a,channel:c,metas:{[month]:m}}));b.set(doc(db,'config','models'),{items:SEED_M});await b.commit()},
+async addStore(){const a=document.getElementById('ns').value.trim(),c=document.getElementById('nc').value.trim();if(a&&c)await setDoc(doc(db,'stores',sid(a)),{sid:a,channel:c,metas:{}},{merge:true})},
+async delStore(id){if(confirm('Remover esta loja?'))await deleteDoc(doc(db,'stores',id))},
+async setMeta(id,v){await setDoc(doc(db,'stores',id),{metas:{[month]:+v||0}},{merge:true})},
+async addUser(){const n=document.getElementById('un').value.trim(),l=sid(document.getElementById('ul').value.trim().toLowerCase()),p=document.getElementById('up').value,s=document.getElementById('us').value,pe=document.getElementById('pe');
+ if(!n||!l||p.length<6||!s){pe.textContent='Preencha nome, usuário, loja e senha (mín. 6).';return}
+ if(await W.createAccess(l,n,s,p)){['un','ul','up'].forEach(i=>document.getElementById(i).value='');pe.textContent=''}else pe.textContent='Não foi possível salvar.'},
+async createAccess(l,n,s,p){const old=S.users.filter(x=>x.login===l);let v=0;try{const g=await getDoc(doc(db,'logins',l));if(g.exists())v=(g.data().v||0)+1}catch(_){}if(old.length&&!v)v=1;
+ const sa=getAuth(initializeApp(firebaseConfig,'sec'+Date.now()));let ok=false;
+ try{const uid=(await createUserWithEmailAndPassword(sa,em(l,v),p)).user.uid;await setDoc(doc(db,'users',uid),{login:l,name:n,role:'promotor',sid:s});await setDoc(doc(db,'logins',l),{v});for(const o of old)await deleteDoc(doc(db,'users',o.id));ok=true}catch(e){console.error(e)}
+ try{await signOut(sa)}catch(_){}return ok},
+async resetPass(id){const u=S.users.find(x=>x.id===id),p=prompt('Nova senha para @'+u.login+' (mín. 6 caracteres):');if(!p)return;if(p.length<6)return alert('Mínimo 6 caracteres.');alert(await W.createAccess(u.login,u.name,u.sid,p)?'Senha redefinida. Os lançamentos anteriores foram mantidos.':'Não foi possível redefinir.')},
+setEd:(k,v)=>{ed[k]=v;render()},stp(b,d){const i=b.parentNode.querySelector('input');i.value=Math.max(0,(+i.value||0)+d)},
+async delSale(){if(confirm('Apagar os lançamentos desta semana?')){await deleteDoc(doc(db,'sales',ed.login+'_'+ed.week));render()}},
+exportXlsx(){if(typeof XLSX==='undefined')return alert('Biblioteca de Excel não carregou.');const wb=XLSX.utils.book_new(),pm=prev(month),nm=l=>(S.users.find(u=>u.login===l)||{}).name||l,ch=i=>(S.stores.find(s=>s.id===i)||{}).channel||i;
+ const A=S.stores.map(s=>{const x=stats(s.id,month);return{'STORE ID':s.sid,CHANNEL:s.channel,META:x.mt,REALIZADO:x.r,FALTA:x.f,TARGET:x.t/100}});
+ const M=A.reduce((a,x)=>a+x.META,0),R=A.reduce((a,x)=>a+x.REALIZADO,0);A.push({'STORE ID':'TOTAL',CHANNEL:'',META:M,REALIZADO:R,FALTA:Math.max(M-R,0),TARGET:M?R/M:0});
+ const P=S.users.filter(u=>u.role!=='admin').map(p=>({PROMOTOR:p.name,LOJA:ch(p.sid),REALIZADO:rl(p.login,month),'MÊS ANTERIOR':rl(p.login,pm)}));
+ const V=S.sales.filter(x=>wm(x.week)===month).sort((a,b)=>a.week<b.week?-1:1).map(x=>({SEMANA:fmt(x.week),PROMOTOR:nm(x.login),LOJA:ch(x.sid),'SAMSUNG':tot(x.models),...Object.fromEntries(RIV.map(r=>[r,(x.rivals||{})[r]||0])),DETALHE:Object.entries(x.models||{}).map(([k,v])=>k+': '+v).join('; ')}));
+ [['Resumo por loja',A],['Promotores',P],['Lançamentos',V]].forEach(([n,d])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d),n));XLSX.writeFile(wb,'metas-'+month+'.xlsx')},
+async delUser(id){if(confirm('Remover este promotor? Ele perde o acesso.'))await deleteDoc(doc(db,'users',id))},
+async saveModels(){await setDoc(doc(db,'config','models'),{items:document.getElementById('ml').value.split('\n').map(s=>s.trim()).filter(Boolean)})},
+fq(){const q=document.getElementById('q').value.toLowerCase().replace(/\s/g,'');document.querySelectorAll('.mr').forEach(r=>{const v=r.querySelector('input').value,t=r.firstChild.textContent.toLowerCase().replace(/\s/g,'');r.style.display=(q?t.includes(q):v!=='')?'':'none'});document.getElementById('qh').style.display=q?'none':''},
+async saveSale(){const t=adm()?S.users.find(x=>x.login===ed.login):me,w=adm()?ed.week:week,m={},r={};document.querySelectorAll('[data-m]').forEach(i=>{if(i.value!=='')m[i.dataset.m]=+i.value});document.querySelectorAll('[data-r]').forEach(i=>{if(i.value!=='')r[i.dataset.r]=+i.value});
+ try{await setDoc(doc(db,'sales',t.login+'_'+w),{uid:t.uid||t.id,login:t.login,sid:t.sid,week:w,models:m,rivals:r});document.getElementById('msg').textContent='Salvo! ✔'}catch(e){document.getElementById('msg').textContent='Não foi possível salvar. Tente de novo.'}}
+};Object.assign(window,W);render();
+</script></body></html>
