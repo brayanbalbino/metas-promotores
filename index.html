@@ -31,7 +31,7 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-ap
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,doc,setDoc,getDoc,deleteDoc,collection,onSnapshot,query,where,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 /* ===== COLE AQUI A CONFIG DO SEU PROJETO FIREBASE (Configurações do projeto > Seus apps > Web) ===== */
-const firebaseConfig={apiKey:"COLE_AQUI",authDomain:"SEU-PROJETO.firebaseapp.com",projectId:"SEU-PROJETO",appId:"COLE_AQUI"};
+const firebaseConfig={apiKey:"AIzaSyDIO2x7IimwgU-g5IcPHQPsLO11bHSFE4o",authDomain:"acompanhamento-promotores.firebaseapp.com",projectId:"acompanhamento-promotores",appId:"1:591906066790:web:cd6ebda2d2a8b4985df8a7"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),DOM='@promotores.app';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
