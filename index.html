@@ -163,14 +163,14 @@ function vFloor(){const ps=S.users.filter(u=>u.role!=='admin'),md=floorMetaDef()
  return h}
 function vPromotor(){const x=stats(me.sid,month),st=S.stores.find(s=>s.id===me.sid)||{},[cw,pw]=wks(2),mis=[];
  if(!launched(me.login,pw))mis.push('da semana anterior ('+fmt(pw)+')');if(!launched(me.login,cw)&&new Date().getDay()>=5)mis.push('desta semana');
- return hero(x,st.channel||'Minha meta')+(mis.length?`<div class="warn">⏰ Lembrete: você ainda não lançou as vendas ${mis.join(' e ')}.</div>`:'')+`<div class="card"><b>Lançar vendas da semana</b><select style="margin:8px 0" onchange="setWeek(this.value)">${wks(5).map(w=>`<option value="${w}" ${w===week?'selected':''}>${fmt(w)}</option>`).join('')}</select>`+form(saleOf(me.login,week)||{models:{},rivals:{}})+`</div>`+vFloorCard(saleOf(me.login,week))+`<div class="card"><b>Meu resumo</b><p class="mut" style="margin:4px 0 8px">PDF com suas vendas e Floorshare da semana selecionada (${fmt(week)}).</p><button class="p" style="width:100%" onclick="exportPdf()">Baixar PDF</button></div>`}
+ return hero(x,st.channel||'Minha meta')+(mis.length?`<div class="warn">⏰ Lembrete: você ainda não lançou as vendas ${mis.join(' e ')}.</div>`:'')+`<div class="card"><b>Lançar vendas da semana</b><select style="margin:8px 0" onchange="setWeek(this.value)">${wks(5).map(w=>`<option value="${w}" ${w===week?'selected':''}>${fmt(w)}</option>`).join('')}</select>`+form(saleOf(me.login,week)||{models:{},rivals:{}})+`</div>`+vFloorCard(saleOf(me.login,week))+`<div class="card"><b>Meu resumo</b><p class="mut" style="margin:4px 0 8px">PDF com suas vendas e Floorshare da semana selecionada (${fmt(week)}).</p><button class="p" style="width:100%" onclick="exportPdf(this)">Baixar PDF</button></div>`}
 function vLanc(){const ps=S.users.filter(u=>u.role!=='admin');if(!ed.login&&ps[0])ed.login=ps[0].login;if(!ps.find(x=>x.login===ed.login))return '<p class="mut">Cadastre promotores primeiro.</p>';
  return `<div class="card"><b>Corrigir lançamentos</b><div class="g" style="margin:8px 0"><select onchange="setEd('login',this.value)">${ps.map(p=>`<option value="${esc(p.login)}" ${p.login===ed.login?'selected':''}>${esc(p.name)}</option>`).join('')}</select><select onchange="setEd('week',this.value)">${wks(10).map(w=>`<option value="${w}" ${w===ed.week?'selected':''}>${fmt(w)}</option>`).join('')}</select></div>`+form(saleOf(ed.login,ed.week)||{models:{},rivals:{}})+`</div>`}
 function render(){const el=document.getElementById('app');
  if(!booted){el.innerHTML='<p class="mut" style="text-align:center;margin-top:40px">Carregando…</p>';return}
  if(!me){el.innerHTML=`<div class="card login"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#1428a0"/><rect x="9" y="29" width="6" height="10" rx="2" fill="#fff" opacity=".65"/><rect x="18" y="24" width="6" height="15" rx="2" fill="#fff" opacity=".85"/><rect x="27" y="18" width="6" height="21" rx="2" fill="#fff"/><path d="M8 24 18 17l8 2L37 9" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 9h6v6" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Metas e Vendas Equipe George</h1></div><p class="mut">Entre com seu usuário e senha.</p><input id="lu" placeholder="Usuário" autocapitalize="none"><input id="lp" type="password" placeholder="Senha" onkeydown="if(event.key==='Enter')login()"><button class="p" style="width:100%" onclick="login()">Entrar</button><p class="bad">${esc(err)}</p><details><summary class="mut">Primeiro acesso do líder</summary><p class="mut">Só funciona uma vez, enquanto não existe administrador.</p><button style="width:100%" onclick="setupAdmin()">Criar administrador com o usuário e a senha acima (mín. 6)</button></details></div>`;return}
  let h=`<div class="top"><div><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#1428a0"/><rect x="9" y="29" width="6" height="10" rx="2" fill="#fff" opacity=".65"/><rect x="18" y="24" width="6" height="15" rx="2" fill="#fff" opacity=".85"/><rect x="27" y="18" width="6" height="21" rx="2" fill="#fff"/><path d="M8 24 18 17l8 2L37 9" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 9h6v6" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Metas e Vendas Equipe George</h1><a class="sig" href="https://github.com/brayanbalbino" target="_blank" rel="noopener">por Brayan Balbino · GitHub</a></div></div><div class="top-sub">${adm()?'Painel do líder':'Olá, '+esc(me.name)}</div></div><button onclick="logout()">Sair</button></div>`;
- if(adm()){const pd=pendencias(iso(sun(new Date()))),pn=pd.semVendas.length+pd.semFloor.length;h+='<nav role="tablist" aria-label="Seções do painel do líder">'+[['dash','Dashboard','<path d="M4 20V11M10 20V4M16 20v-6M2 20h20"/>'],['pend','Pendências','<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'],['lojas','Lojas e metas','<path d="M4 10v10h16V10M3 6l1.5-3h15L21 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M9 20v-6h6v6"/>'],['prom','Promotores','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.8 2.7 2.4 3 4.6"/>'],['lanc','Lançamentos','<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.5M3.5 12h.5M3.5 18h.5"/>'],['floor','Floorshare','<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>'],['mod','Modelos','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>']].map(([k,l,ic])=>`<button role="tab" aria-selected="${tab===k}"${k==='pend'&&pn?` aria-label="Pendências, ${pn} pendência${pn===1?'':'s'}"`:''} class="${tab===k?'on':''}" onclick="setTab('${k}')"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ic}</svg><span>${l}</span>${k==='pend'&&pn?`<span class="bdg" aria-hidden="true">${pn}</span>`:''}</button>`).join('')+`</nav><div class="card s"><span>Mês</span><input type="month" value="${month}" onchange="setMonth(this.value)" style="width:auto"><span><button onclick="exportXlsx()">Excel</button> <button onclick="exportPdf()">Baixar PDF</button> <button onclick="exportBackup()">Backup JSON</button></span></div>`+{dash:vDash,pend:vPend,lojas:vLojas,prom:vProm,lanc:vLanc,floor:vFloor,mod:vMod}[tab]()}
+ if(adm()){const pd=pendencias(iso(sun(new Date()))),pn=pd.semVendas.length+pd.semFloor.length;h+='<nav role="tablist" aria-label="Seções do painel do líder">'+[['dash','Dashboard','<path d="M4 20V11M10 20V4M16 20v-6M2 20h20"/>'],['pend','Pendências','<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'],['lojas','Lojas e metas','<path d="M4 10v10h16V10M3 6l1.5-3h15L21 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M9 20v-6h6v6"/>'],['prom','Promotores','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.8 2.7 2.4 3 4.6"/>'],['lanc','Lançamentos','<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.5M3.5 12h.5M3.5 18h.5"/>'],['floor','Floorshare','<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>'],['mod','Modelos','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>']].map(([k,l,ic])=>`<button role="tab" aria-selected="${tab===k}"${k==='pend'&&pn?` aria-label="Pendências, ${pn} pendência${pn===1?'':'s'}"`:''} class="${tab===k?'on':''}" onclick="setTab('${k}')"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ic}</svg><span>${l}</span>${k==='pend'&&pn?`<span class="bdg" aria-hidden="true">${pn}</span>`:''}</button>`).join('')+`</nav><div class="card s"><span>Mês</span><input type="month" value="${month}" onchange="setMonth(this.value)" style="width:auto"><span><button onclick="exportXlsx()">Excel</button> <button onclick="exportPdf(this)">Baixar PDF</button> <button onclick="exportBackup()">Backup JSON</button></span></div>`+{dash:vDash,pend:vPend,lojas:vLojas,prom:vProm,lanc:vLanc,floor:vFloor,mod:vMod}[tab]()}
  else h+=vPromotor();el.innerHTML=h}
 const safe=()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&me)return;render()};
 function listen(){unsubs.forEach(u=>u());unsubs=[];S={stores:[],users:[],sales:[],config:[]};
@@ -226,8 +226,36 @@ function pdfFloorshare(pdf,w,ps,solo){
   pdf.linha('  Meta Samsung '+fmtPct(x.meta)+'% ('+x.fonte+')',fmtPct(x.p)+'% · '+(x.hit?'meta atingida':'faltam '+fmtPct(x.falta)+' pp'));
  });
 }
+async function recarregarDadosPdf(){
+ const refs=[['stores',collection(db,'stores')],['config',collection(db,'config')]];
+ if(adm())refs.push(['users',collection(db,'users')],['sales',collection(db,'sales')]);
+ else refs.push(['sales',query(collection(db,'sales'),where('sid','==',me.sid))]);
+ const snaps=await Promise.all(refs.map(([,r])=>getDocs(r)));
+ refs.forEach(([k],i)=>{S[k]=snaps[i].docs.map(d=>({id:d.id,...d.data()}))});
+}
+function aplicarFormularioAtualPdf(){
+ const t=adm()?(tab==='lanc'?S.users.find(x=>x.login===ed.login):null):me,w=adm()?ed.week:week;
+ if(t){
+  const ms=document.querySelectorAll('[data-m]'),rs=document.querySelectorAll('[data-r]'),fs=document.querySelectorAll('[data-f]');
+  if(ms.length||rs.length||fs.length){
+   let x=saleOf(t.login,w);
+   if(!x){x={id:t.login+'_'+w,login:t.login,sid:t.sid,week:w};S.sales.push(x)}
+   if(ms.length||rs.length){const m={},r={};ms.forEach(i=>{if(i.value!=='')m[i.dataset.m]=+i.value||0});rs.forEach(i=>{if(i.value!=='')r[i.dataset.r]=+i.value||0});x.models=m;x.rivals=r}
+   if(fs.length){const f={};fs.forEach(i=>f[i.dataset.f]=Math.max(0,Math.floor(+i.value)||0));x.floor=f}
+  }
+ }
+ if(adm()&&tab==='floor'){
+  let c=S.config.find(x=>x.id==='floorshare');
+  if(!c){c={id:'floorshare'};S.config.push(c)}
+  const fm=document.getElementById('fmeta');
+  if(fm){const v=metaVal(+String(fm.value).replace(',','.'));if(v!=null)c.samsungMeta=v}
+  const lojas={...(c.samsungMetaLojas||{})};
+  document.querySelectorAll('[data-fmeta-loja]').forEach(i=>{const raw=String(i.value).trim();if(!raw)delete lojas[i.dataset.fmetaLoja];else{const v=metaVal(+raw.replace(',','.'));if(v!=null)lojas[i.dataset.fmetaLoja]=v}});
+  c.samsungMetaLojas=lojas;
+ }
+}
 function exportPdfLider(){
- const w=floorWeek,ps=S.users.filter(u=>u.role!=='admin');
+ const w=tab==='lanc'?ed.week:floorWeek,ps=S.users.filter(u=>u.role!=='admin');
  const pdf=novoPdf('Resumo do líder · Semana de '+fmt(w)+' · Mês '+month);if(!pdf)return;
  try{
   pdfVendasSemana(pdf,w,ps);
@@ -297,7 +325,7 @@ async exportBackup(){if(!adm())return;const dados={stores:S.stores,users:S.users
  const agora=new Date(),url=URL.createObjectURL(new Blob([JSON.stringify(backupDados(dados,agora),null,2)],{type:'application/json'})),a=document.createElement('a');
  a.href=url;a.download=backupNome(agora);a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  if(erros.length)alert('Backup gerado com os dados já carregados no app; não foi possível reler: '+erros.join(', ')+'.')},
-exportPdf(){adm()?exportPdfLider():exportPdfPromotor()},
+async exportPdf(btn){const txt=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='Gerando PDF...'}try{await recarregarDadosPdf();aplicarFormularioAtualPdf();adm()?exportPdfLider():exportPdfPromotor()}catch(e){console.error(e);alert('Não consegui carregar os dados preenchidos para gerar o PDF. Confira a internet e tente de novo.')}finally{if(btn){btn.disabled=false;btn.textContent=txt||'Baixar PDF'}}},
 exportXlsx(){if(typeof XLSX==='undefined')return alert('Biblioteca de Excel não carregou.');const wb=XLSX.utils.book_new(),pm=prev(month),nm=l=>(S.users.find(u=>u.login===l)||{}).name||l,ch=i=>(S.stores.find(s=>s.id===i)||{}).channel||i;
  const A=S.stores.map(s=>{const x=stats(s.id,month);return{'STORE ID':s.sid,CHANNEL:s.channel,META:x.mt,REALIZADO:x.r,FALTA:x.f,TARGET:x.t/100}});
  const M=A.reduce((a,x)=>a+x.META,0),R=A.reduce((a,x)=>a+x.REALIZADO,0);A.push({'STORE ID':'TOTAL',CHANNEL:'',META:M,REALIZADO:R,FALTA:Math.max(M-R,0),TARGET:M?R/M:0});
