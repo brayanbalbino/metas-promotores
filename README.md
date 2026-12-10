@@ -1,4 +1,4 @@
-# Metas e Vendas
+# Metas e Vendas Equipe George
 
 Sistema web para acompanhar as metas e as vendas semanais de promotores,
 com controle de Floorshare (aparelhos expostos por marca) e da meta de
