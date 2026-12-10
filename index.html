@@ -74,9 +74,13 @@ const SEED_M=["A06 (128GB)","A06 5G (128GB)","A07 (128GB)","A07 (256GB)","A07 5G
 const SEED_S=[["84040","MAGAZINE",381],["02072","LASA",234],["22116","CLARO",160],["29101","TIM FLEX",139],["26633","VIVO",143]];
 let me=null,S={stores:[],users:[],sales:[],config:[]},unsubs=[],tab='dash',month=ym(new Date()),week=iso(sun(new Date())),err='',setting=false,booted=false;
 let edU='';
-let ed={login:'',week:iso(sun(new Date()))},floorWeek=iso(sun(new Date()));
+let ed={login:'',week:iso(sun(new Date()))},floorWeek=iso(sun(new Date())),pdfWeek=null;
 const em=(l,v)=>v?`${l}.v${v}${DOM}`:`${l}${DOM}`;
 const wks=n=>[...Array(n).keys()].map(i=>{const d=sun(new Date());d.setDate(d.getDate()-7*i);return iso(d)});
+const pdfWeekAtual=()=>pdfWeek||(adm()?(tab==='lanc'?ed.week:floorWeek):week);
+const pdfWeeks=()=>[...new Set([pdfWeekAtual(),...wks(13)])].sort().reverse();
+const fmtPdf=w=>{const b=new Date(w+'T12:00:00');b.setDate(b.getDate()+6);return fmt(w)+'/'+b.getFullYear()};
+const pdfWeekSelect=st=>`<select id="pdfweek" aria-label="Semana do PDF" title="Semana do PDF" onchange="setPdfWeek(this.value)" style="${st||'width:auto'}">${pdfWeeks().map(w=>`<option value="${w}" ${w===pdfWeekAtual()?'selected':''}>${fmt(w)}</option>`).join('')}</select>`;
 const saleOf=(l,w)=>S.sales.find(v=>v.id===l+'_'+w);
 const launched=(l,w)=>{const x=saleOf(l,w);return !!(x&&(x.models||x.rivals))};
 const floorOf=(l,w)=>{const x=saleOf(l,w);return x&&x.floor?x.floor:null};
@@ -163,14 +167,14 @@ function vFloor(){const ps=S.users.filter(u=>u.role!=='admin'),md=floorMetaDef()
  return h}
 function vPromotor(){const x=stats(me.sid,month),st=S.stores.find(s=>s.id===me.sid)||{},[cw,pw]=wks(2),mis=[];
  if(!launched(me.login,pw))mis.push('da semana anterior ('+fmt(pw)+')');if(!launched(me.login,cw)&&new Date().getDay()>=5)mis.push('desta semana');
- return hero(x,st.channel||'Minha meta')+(mis.length?`<div class="warn">⏰ Lembrete: você ainda não lançou as vendas ${mis.join(' e ')}.</div>`:'')+`<div class="card"><b>Lançar vendas da semana</b><select style="margin:8px 0" onchange="setWeek(this.value)">${wks(5).map(w=>`<option value="${w}" ${w===week?'selected':''}>${fmt(w)}</option>`).join('')}</select>`+form(saleOf(me.login,week)||{models:{},rivals:{}})+`</div>`+vFloorCard(saleOf(me.login,week))+`<div class="card"><b>Meu resumo</b><p class="mut" style="margin:4px 0 8px">PDF com suas vendas e Floorshare da semana selecionada (${fmt(week)}).</p><button class="p" style="width:100%" onclick="exportPdf(this)">Baixar PDF</button></div>`}
+ return hero(x,st.channel||'Minha meta')+(mis.length?`<div class="warn">⏰ Lembrete: você ainda não lançou as vendas ${mis.join(' e ')}.</div>`:'')+`<div class="card"><b>Lançar vendas da semana</b><select style="margin:8px 0" onchange="setWeek(this.value)">${wks(5).map(w=>`<option value="${w}" ${w===week?'selected':''}>${fmt(w)}</option>`).join('')}</select>`+form(saleOf(me.login,week)||{models:{},rivals:{}})+`</div>`+vFloorCard(saleOf(me.login,week))+`<div class="card"><b>Meu resumo</b><p class="mut" style="margin:4px 0 8px">PDF com suas vendas e Floorshare da semana escolhida abaixo.</p><div class="s" style="margin-bottom:8px"><span>Semana do PDF</span>${pdfWeekSelect('width:auto;max-width:220px')}</div><button class="p" style="width:100%" onclick="exportPdf(this)">Baixar PDF</button></div>`}
 function vLanc(){const ps=S.users.filter(u=>u.role!=='admin');if(!ed.login&&ps[0])ed.login=ps[0].login;if(!ps.find(x=>x.login===ed.login))return '<p class="mut">Cadastre promotores primeiro.</p>';
  return `<div class="card"><b>Corrigir lançamentos</b><div class="g" style="margin:8px 0"><select onchange="setEd('login',this.value)">${ps.map(p=>`<option value="${esc(p.login)}" ${p.login===ed.login?'selected':''}>${esc(p.name)}</option>`).join('')}</select><select onchange="setEd('week',this.value)">${wks(10).map(w=>`<option value="${w}" ${w===ed.week?'selected':''}>${fmt(w)}</option>`).join('')}</select></div>`+form(saleOf(ed.login,ed.week)||{models:{},rivals:{}})+`</div>`}
 function render(){const el=document.getElementById('app');
  if(!booted){el.innerHTML='<p class="mut" style="text-align:center;margin-top:40px">Carregando…</p>';return}
  if(!me){el.innerHTML=`<div class="card login"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#1428a0"/><rect x="9" y="29" width="6" height="10" rx="2" fill="#fff" opacity=".65"/><rect x="18" y="24" width="6" height="15" rx="2" fill="#fff" opacity=".85"/><rect x="27" y="18" width="6" height="21" rx="2" fill="#fff"/><path d="M8 24 18 17l8 2L37 9" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 9h6v6" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Metas e Vendas Equipe George</h1></div><p class="mut">Entre com seu usuário e senha.</p><input id="lu" placeholder="Usuário" autocapitalize="none"><input id="lp" type="password" placeholder="Senha" onkeydown="if(event.key==='Enter')login()"><button class="p" style="width:100%" onclick="login()">Entrar</button><p class="bad">${esc(err)}</p><details><summary class="mut">Primeiro acesso do líder</summary><p class="mut">Só funciona uma vez, enquanto não existe administrador.</p><button style="width:100%" onclick="setupAdmin()">Criar administrador com o usuário e a senha acima (mín. 6)</button></details></div>`;return}
  let h=`<div class="top"><div><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="11" fill="#1428a0"/><rect x="9" y="29" width="6" height="10" rx="2" fill="#fff" opacity=".65"/><rect x="18" y="24" width="6" height="15" rx="2" fill="#fff" opacity=".85"/><rect x="27" y="18" width="6" height="21" rx="2" fill="#fff"/><path d="M8 24 18 17l8 2L37 9" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 9h6v6" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Metas e Vendas Equipe George</h1><a class="sig" href="https://github.com/brayanbalbino" target="_blank" rel="noopener">por Brayan Balbino · GitHub</a></div></div><div class="top-sub">${adm()?'Painel do líder':'Olá, '+esc(me.name)}</div></div><button onclick="logout()">Sair</button></div>`;
- if(adm()){const pd=pendencias(iso(sun(new Date()))),pn=pd.semVendas.length+pd.semFloor.length;h+='<nav role="tablist" aria-label="Seções do painel do líder">'+[['dash','Dashboard','<path d="M4 20V11M10 20V4M16 20v-6M2 20h20"/>'],['pend','Pendências','<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'],['lojas','Lojas e metas','<path d="M4 10v10h16V10M3 6l1.5-3h15L21 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M9 20v-6h6v6"/>'],['prom','Promotores','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.8 2.7 2.4 3 4.6"/>'],['lanc','Lançamentos','<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.5M3.5 12h.5M3.5 18h.5"/>'],['floor','Floorshare','<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>'],['mod','Modelos','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>']].map(([k,l,ic])=>`<button role="tab" aria-selected="${tab===k}"${k==='pend'&&pn?` aria-label="Pendências, ${pn} pendência${pn===1?'':'s'}"`:''} class="${tab===k?'on':''}" onclick="setTab('${k}')"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ic}</svg><span>${l}</span>${k==='pend'&&pn?`<span class="bdg" aria-hidden="true">${pn}</span>`:''}</button>`).join('')+`</nav><div class="card s"><span>Mês</span><input type="month" value="${month}" onchange="setMonth(this.value)" style="width:auto"><span><button onclick="exportXlsx()">Excel</button> <button onclick="exportPdf(this)">Baixar PDF</button> <button onclick="exportBackup()">Backup JSON</button></span></div>`+{dash:vDash,pend:vPend,lojas:vLojas,prom:vProm,lanc:vLanc,floor:vFloor,mod:vMod}[tab]()}
+ if(adm()){const pd=pendencias(iso(sun(new Date()))),pn=pd.semVendas.length+pd.semFloor.length;h+='<nav role="tablist" aria-label="Seções do painel do líder">'+[['dash','Dashboard','<path d="M4 20V11M10 20V4M16 20v-6M2 20h20"/>'],['pend','Pendências','<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>'],['lojas','Lojas e metas','<path d="M4 10v10h16V10M3 6l1.5-3h15L21 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M9 20v-6h6v6"/>'],['prom','Promotores','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5.2a3.5 3.5 0 0 1 0 6.3M18.5 15.4c1.6.8 2.7 2.4 3 4.6"/>'],['lanc','Lançamentos','<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.5M3.5 12h.5M3.5 18h.5"/>'],['floor','Floorshare','<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>'],['mod','Modelos','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>']].map(([k,l,ic])=>`<button role="tab" aria-selected="${tab===k}"${k==='pend'&&pn?` aria-label="Pendências, ${pn} pendência${pn===1?'':'s'}"`:''} class="${tab===k?'on':''}" onclick="setTab('${k}')"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ic}</svg><span>${l}</span>${k==='pend'&&pn?`<span class="bdg" aria-hidden="true">${pn}</span>`:''}</button>`).join('')+`</nav><div class="card s"><span>Mês</span><input type="month" value="${month}" onchange="setMonth(this.value)" style="width:auto"><span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><label class="mut" for="pdfweek">Semana do PDF</label>${pdfWeekSelect('width:auto;max-width:190px')} <button onclick="exportXlsx()">Excel</button> <button onclick="exportPdf(this)">Baixar PDF</button> <button onclick="exportBackup()">Backup JSON</button></span></div>`+{dash:vDash,pend:vPend,lojas:vLojas,prom:vProm,lanc:vLanc,floor:vFloor,mod:vMod}[tab]()}
  else h+=vPromotor();el.innerHTML=h}
 const safe=()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&me)return;render()};
 function listen(){unsubs.forEach(u=>u());unsubs=[];S={stores:[],users:[],sales:[],config:[]};
@@ -181,8 +185,8 @@ async function loadMe(u){const s=await getDoc(doc(db,'users',u.uid));if(!s.exist
  me={uid:u.uid,...s.data()};err='';tab='dash';listen();booted=true;render()}
 onAuthStateChanged(auth,async u=>{if(setting)return;if(!u){me=null;unsubs.forEach(x=>x());unsubs=[];booted=true;render();return}try{await loadMe(u)}catch(e){err='Erro ao carregar.';render()}});
 
-const pdfNome=()=>'metas-vendas-equipe-george-'+iso(new Date())+'.pdf';
-function novoPdf(subtitulo){
+const pdfNome=w=>{const b=new Date(w+'T12:00:00');b.setDate(b.getDate()+6);return 'metas-vendas-equipe-george-semana-'+w+'-a-'+iso(b)+'.pdf'};
+function novoPdf(subtitulo,w){
  if(!window.jspdf||!window.jspdf.jsPDF){alert('Não consegui carregar o gerador de PDF. Confira a internet e tente de novo.');return null}
  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,H=297,M=14;let y=0;
  const rodape=()=>{const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(110);doc.text('Desenvolvido por Brayan Balbino · GitHub',M,H-10);doc.text('Página '+i+' de '+n,W-M,H-10,{align:'right'})}};
@@ -192,7 +196,7 @@ function novoPdf(subtitulo){
  const linha=(a,b)=>{doc.setTextColor(30);doc.setFont('helvetica','normal');doc.setFontSize(10);const ls=doc.splitTextToSize(String(a),b?128:W-2*M);espaco(ls.length*5+2);doc.text(ls,M,y);if(b!=null)doc.text(String(b),W-M,y,{align:'right'});y+=ls.length*5+1.5};
  const vazio=t=>linha(t);
  cabecalho();
- return{doc,secao,linha,vazio,salvar(){rodape();doc.save(pdfNome())}};
+ return{doc,secao,linha,vazio,salvar(){rodape();doc.save(pdfNome(w||pdfWeekAtual()))}};
 }
 function pdfVendasSemana(pdf,w,ps){
  const vendas=S.sales.filter(x=>x.week===w&&(x.models||x.rivals));
@@ -235,7 +239,7 @@ async function recarregarDadosPdf(){
 }
 function aplicarFormularioAtualPdf(){
  const t=adm()?(tab==='lanc'?S.users.find(x=>x.login===ed.login):null):me,w=adm()?ed.week:week;
- if(t){
+ if(t&&w===pdfWeekAtual()){
   const ms=document.querySelectorAll('[data-m]'),rs=document.querySelectorAll('[data-r]'),fs=document.querySelectorAll('[data-f]');
   if(ms.length||rs.length||fs.length){
    let x=saleOf(t.login,w);
@@ -255,14 +259,14 @@ function aplicarFormularioAtualPdf(){
  }
 }
 function exportPdfLider(){
- const w=tab==='lanc'?ed.week:floorWeek,ps=S.users.filter(u=>u.role!=='admin');
- const pdf=novoPdf('Resumo do líder · Semana de '+fmt(w)+' · Mês '+month);if(!pdf)return;
+ const w=pdfWeekAtual(),mPdf=wm(w),ps=S.users.filter(u=>u.role!=='admin');
+ const pdf=novoPdf('Resumo do líder · Semana de '+fmtPdf(w)+' · Mês '+mPdf,w);if(!pdf)return;
  try{
   pdfVendasSemana(pdf,w,ps);
   pdf.secao('Por promotor (semana e meta do mês)');
   if(!ps.length)pdf.vazio('Nenhum promotor cadastrado.');
   [...ps].sort((a,b)=>a.name<b.name?-1:1).forEach(p=>{
-   const st=S.stores.find(x=>x.id===p.sid)||{},x=saleOf(p.login,w),sam=x?tot(x.models):0,rv=x?tot(x.rivals):0,m=stats(p.sid,month);
+   const st=S.stores.find(x=>x.id===p.sid)||{},x=saleOf(p.login,w),sam=x?tot(x.models):0,rv=x?tot(x.rivals):0,m=stats(p.sid,mPdf);
    pdf.linha(p.name+' ('+(st.channel||'sem loja')+')','Samsung '+sam+' · concorrência '+rv);
    pdf.linha('  Meta da loja no mês',m.mt?(m.r+' de '+m.mt+' · '+m.t+'% · faltam '+m.f):'sem meta definida');
   });
@@ -275,8 +279,8 @@ function exportPdfLider(){
  }catch(e){console.error(e);alert('Não consegui gerar o PDF. Tente de novo.')}
 }
 function exportPdfPromotor(){
- const w=week,st=S.stores.find(s=>s.id===me.sid)||{},x=saleOf(me.login,w)||{},m=stats(me.sid,month);
- const pdf=novoPdf('Resumo de '+me.name+' · '+(st.channel||'sem loja')+' · Semana de '+fmt(w));if(!pdf)return;
+ const w=pdfWeekAtual(),mPdf=wm(w),st=S.stores.find(s=>s.id===me.sid)||{},x=saleOf(me.login,w)||{},m=stats(me.sid,mPdf);
+ const pdf=novoPdf('Resumo de '+me.name+' · '+(st.channel||'sem loja')+' · Semana de '+fmtPdf(w),w);if(!pdf)return;
  try{
   pdf.secao('Minhas vendas da semana ('+fmt(w)+')');
   pdf.linha('Samsung',tot(x.models));RIV.forEach(r=>pdf.linha(r,+((x.rivals||{})[r])||0));
@@ -284,14 +288,14 @@ function exportPdfPromotor(){
   pdf.secao('Modelos Samsung vendidos');
   if(!mods.length)pdf.vazio('Sem vendas Samsung lançadas nesta semana.');
   mods.forEach(([k,v])=>pdf.linha(k,v));
-  pdf.secao('Meta da loja no mês ('+month+')');
+  pdf.secao('Meta da loja no mês ('+mPdf+')');
   pdf.linha(st.channel||'Minha loja',m.mt?(m.r+' de '+m.mt+' · '+m.t+'% · faltam '+m.f):'sem meta definida');
   pdfFloorshare(pdf,w,[me],true);
   pdf.salvar();
  }catch(e){console.error(e);alert('Não consegui gerar o PDF. Tente de novo.')}
 }
 const W={
-setTab:k=>{tab=k;render();const b=document.querySelector('nav button.on');if(b)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})},setMonth:v=>{month=v;render()},setWeek:v=>{week=v;render()},setFloorWeek:v=>{floorWeek=v;render()},
+setPdfWeek:v=>{pdfWeek=v},setTab:k=>{tab=k;render();const b=document.querySelector('nav button.on');if(b)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})},setMonth:v=>{month=v;render()},setWeek:v=>{week=v;render()},setFloorWeek:v=>{floorWeek=v;render()},
 floorCalc(){const f={};document.querySelectorAll('[data-f]').forEach(i=>f[i.dataset.f]=Math.max(0,Math.floor(+i.value)||0));const t=tot(f);document.querySelectorAll('[data-fp]').forEach(e=>e.textContent=pct(f[e.dataset.fp]||0,t)+'%');const el=document.getElementById('ftot');if(el)el.textContent=t;const st=document.getElementById('fstatus');if(st)st.innerHTML=floorStatusHtml(f,me.sid)},
 async saveFloor(){const f={};document.querySelectorAll('[data-f]').forEach(i=>{const v=Math.max(0,Math.floor(+i.value)||0);i.value=v||'';f[i.dataset.f]=v});floorCalc();try{await setDoc(doc(db,'sales',me.login+'_'+week),{uid:me.uid,login:me.login,sid:me.sid,week,floor:f,floorEm:Date.now()},{merge:true});document.getElementById('fmsg').textContent='Salvo! ✔'}catch(e){document.getElementById('fmsg').textContent='Não foi possível salvar. Tente de novo.'}},
 async saveFloorMeta(){const i=document.getElementById('fmeta'),m=document.getElementById('fmmsg'),v=+String(i.value).replace(',','.');if(!Number.isFinite(v)||v<0||v>100){m.textContent='Informe uma meta entre 0 e 100%.';return}try{await setDoc(doc(db,'config','floorshare'),{samsungMeta:v,em:Date.now()},{merge:true});m.textContent='Meta geral salva! ✔'}catch(e){m.textContent='Não foi possível salvar a meta. Tente de novo.'}},
